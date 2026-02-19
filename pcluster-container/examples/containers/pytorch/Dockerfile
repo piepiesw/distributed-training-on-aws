@@ -4,9 +4,10 @@ RUN apt-get update && apt-get install -y \
     openssh-server \
     pdsh \
     net-tools \
+    && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-RUN pip install \
+RUN pip install --no-cache-dir \
     transformers>=4.37.0 \
     flash-attn --no-build-isolation \
     deepspeed \

@@ -96,7 +96,8 @@ def main():
     node_name = socket.gethostname()
     
     # 로깅에 rank 추가
-    logging.LoggerAdapter(logging.getLogger(), {'rank': rank})
+    logger = logging.getLogger(__name__)
+    logger = logging.LoggerAdapter(logger, {'rank': rank})
     
     # ============================================
     # 3. 경로 설정
