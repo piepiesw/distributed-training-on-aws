@@ -6,12 +6,12 @@ RUN apt-get update && apt-get install -y \
     net-tools \
     && rm -rf /var/lib/apt/lists/*
 
-RUN pip install \
+RUN pip install --no-cache-dir \
     transformers>=4.37.0 \
-    flash-attn --no-build-isolation \
-    deepspeed \
-    accelerate \
-    datasets
+    datasets>=2.14.0 \
+    accelerate>=0.25.0 \
+    deepspeed>=0.12.0 \
+    && pip install --no-cache-dir flash-attn --no-build-isolation
 
 WORKDIR /workspace
 
