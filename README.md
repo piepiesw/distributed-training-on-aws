@@ -10,9 +10,8 @@ distributed-training-on-aws/
 └── pcluster-container/                
     ├── README.md                      # 엔트리 문서
     ├── docs/                          # 상세 가이드 문서들
-    ├── examples/                      # 가이드 활용 된 예제 코드
-    │   ├── configs/                   # 가이드 활용 된 설정 파일들
-    │   ├── scripts/                   # 가이드 활용 된 스크립트들
-    │   └── templates/                 # 가이드 활용 된 템플릿들
-    └── images/                        # 이미지 및 다이어그램
+    └── examples/                      # 가이드 활용 된 예제 코드
+        ├── containers/                # 컨테이너 이미지 관련 파일들 (Dockerfile, 학습 스크립트)
+        ├── scripts/                   # 부트스트랩 및 유틸리티 스크립트들
+        └── templates/                 # CloudFormation 및 클러스터 설정 템플릿들
 ```

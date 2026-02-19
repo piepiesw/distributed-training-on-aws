@@ -1,13 +1,31 @@
 import os
+import sys
 from datasets import load_dataset
 
-def prepare_wikitext():
-    """WikiText-2 데이터셋 다운로드 및 준비"""
+
+def prepare_wikitext() -> str:
+    """
+    WikiText-2 데이터셋 다운로드 및 준비
+    
+    Returns:
+        str: Path to the prepared dataset directory
+        
+    Raises:
+        Exception: If dataset download or processing fails
+    """
     print("📥 Downloading WikiText-2...")
-    dataset = load_dataset("wikitext", "wikitext-2-raw-v1")
+    try:
+        dataset = load_dataset("wikitext", "wikitext-2-raw-v1")
+    except Exception as e:
+        print(f"❌ Failed to download dataset: {e}")
+        raise
     
     output_dir = "./wikitext-2-prepared"
-    dataset.save_to_disk(output_dir)
+    try:
+        dataset.save_to_disk(output_dir)
+    except Exception as e:
+        print(f"❌ Failed to save dataset to disk: {e}")
+        raise
     
     print(f"✅ Dataset saved to {output_dir}")
     print(f"📊 Train samples: {len(dataset['train'])}")
@@ -16,9 +34,14 @@ def prepare_wikitext():
     
     return output_dir
 
+
 if __name__ == "__main__":
-    # 데이터셋 준비
-    wikitext_dir = prepare_wikitext()
+    try:
+        # 데이터셋 준비
+        wikitext_dir = prepare_wikitext()
+    except Exception as e:
+        print(f"❌ Dataset preparation failed: {e}")
+        sys.exit(1)
     
     # 환경 변수에서 S3 정보 가져오기
     s3_bucket = os.environ.get('S3_BUCKET_NAME')

@@ -64,7 +64,7 @@ RUN rm -rf /var/lib/apt/lists/*
 RUN echo "hwloc_base_binding_policy = none" >> /opt/amazon/openmpi/etc/openmpi-mca-params.conf \
  && echo "rmaps_base_mapping_policy = slot" >> /opt/amazon/openmpi/etc/openmpi-mca-params.conf
 
-RUN pip3 install awscli pynvml wandb
+RUN pip install --no-cache-dir awscli pynvml wandb
 
 # mpirun 래퍼 스크립트 생성
 RUN mv $OPEN_MPI_PATH/bin/mpirun $OPEN_MPI_PATH/bin/mpirun.real \
@@ -91,12 +91,12 @@ ENV PMIX_MCA_gds=hash
 # [END] AWS 추가 설정 (필수는 아님)
 ########################################################################################
 
-RUN pip install \
+RUN pip install --no-cache-dir \
     transformers>=4.37.0 \
-    flash-attn --no-build-isolation \
-    deepspeed \
-    accelerate \
-    datasets
+    datasets>=2.14.0 \
+    accelerate>=0.25.0 \
+    deepspeed>=0.12.0 \
+    && pip install --no-cache-dir flash-attn --no-build-isolation
 
 WORKDIR /workspace
 

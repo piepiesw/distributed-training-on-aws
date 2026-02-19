@@ -68,13 +68,6 @@ def prepare_dataset(examples, tokenizer, max_length=512):
 # 메인 학습 함수
 # ============================================
 def main():
-    # 로깅 설정
-    logging.basicConfig(
-        level=logging.INFO,
-        format='[%(asctime)s] [Rank %(rank)s] %(message)s',
-        datefmt='%Y-%m-%d %H:%M:%S'
-    )
-    
     # ============================================
     # 1. 캐시 디렉토리 설정 (가장 먼저!)
     # ============================================
@@ -95,8 +88,12 @@ def main():
     # 노드 정보
     node_name = socket.gethostname()
     
-    # 로깅에 rank 추가
-    logging.LoggerAdapter(logging.getLogger(), {'rank': rank})
+    # 로깅 설정 (rank 정보 포함)
+    logging.basicConfig(
+        level=logging.INFO,
+        format=f'[%(asctime)s] [Rank {rank}] %(message)s',
+        datefmt='%Y-%m-%d %H:%M:%S'
+    )
     
     # ============================================
     # 3. 경로 설정
