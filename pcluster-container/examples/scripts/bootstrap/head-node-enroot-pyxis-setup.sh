@@ -256,7 +256,7 @@ echo "✓ Created cleanup script: /usr/local/bin/cleanup-enroot"
 # Slurm 재설정
 # ============================================
 
-sudo -i scontrol reconfigure
+sudo scontrol reconfigure
 
 # ============================================
 # 완료 메시지

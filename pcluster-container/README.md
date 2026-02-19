@@ -149,7 +149,7 @@ sacct     # 작업 계정 정보
 - 💽 레이어 기반 이미지 관리
 
 #### Pyxis
-- 🔗 Slurm과 Enroot의  통합
+- 🔗 Slurm과 Enroot의 통합
 - 🎯 `srun --container-image` 명령으로 간편한 실행
 - 🌍 환경 변수 및 볼륨 마운트 자동 처리
 - 📦 ECR, Docker Hub 등 다양한 레지스트리 지원
